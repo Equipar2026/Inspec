@@ -1,0 +1,2 @@
+# Inspec
+Inspección de equipos
