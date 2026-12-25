@@ -67,6 +67,7 @@ const fromRow=r=>{const o={id:r.id};FLD.forEach(f=>o[f[0]]=r[f[3]]==null?'':Stri
 const toRow=(cid,it)=>{const o={cliente_id:cid};FLD.forEach(f=>o[f[3]]=f[0]==='y'?(it.y==='OK'?'OK':'FALTA'):(it[f[0]]||null));return o};
 let CL=[],cur=null,IT=[],ME={rol:'admin',nombre:''},sb,LS;
 const staff=()=>ME.rol==='admin'||ME.rol==='inspector',admin=()=>ME.rol==='admin';
+ 
 /* ---------- capa de datos: nube (Supabase) o local ---------- */
 const chk=r=>{if(r.error)throw r.error;return r.data};
 const DB=cloud?{
@@ -88,6 +89,7 @@ const DB=cloud?{
 };
 const lsave=()=>{try{localStorage.setItem(K,JSON.stringify(LS))}catch(e){alert('No hay espacio para guardar en este dispositivo.')}};
 const run=async f=>{try{return await f()}catch(e){alert('Error: '+(e.message||e));console.error(e)}};
+ 
 /* ---------- inicio ---------- */
 async function boot(){
  if(!cloud){try{LS=JSON.parse(localStorage.getItem(K))}catch(e){}LS=LS||{clients:[]};$('who').textContent='Modo local (sin inicio de sesión)';return start()}
@@ -219,7 +221,8 @@ function pdfRecord(doc,r,I){I=I||{};const photos=I.photos||[],res=I.res||[];
  y=37;lineC(LINE_);doc.setLineWidth(.2);doc.line(L,y,Rr,y);
  fm.ident.forEach(a=>{y+=8;doc.setFont('helvetica','normal');doc.setFontSize(6);col(GRAY_);sp(a[0],L+1,y-2.2,null,.3);if(a[2])sp(a[2],108,y-2.2,null,.3);
   doc.setFontSize(8.5);col(INK_);doc.text(one(val(a[1]),a[2]?54:148),52,y-2);if(a[2])doc.text(one(val(a[3]),58),142,y-2);lineC(LINE_);doc.setLineWidth(.2);doc.line(L,y,Rr,y);});
- // ---------- lista de chequeo
+
+                           // ---------- lista de chequeo
  y+=6;th();
  const fact=fm.fact||[['',''],['',''],['',''],['',''],['','']];
  fact.forEach((f0,i)=>{const f=[f0[0]||((res[i]||{}).f)||'',f0[1]];
@@ -253,7 +256,8 @@ function pdfRecord(doc,r,I){I=I||{};const photos=I.photos||[],res=I.res||[];
   if(ph){const k=Math.min(88/ph.w,fh/ph.h),iw=ph.w*k,ih=ph.h*k;doc.addImage(ph.d,'JPEG',p[0]+(88-iw)/2,p[1]+(fh-ih)/2,iw,ih);lineC(LINE_);doc.setLineWidth(.2);doc.rect(p[0],p[1],88,fh);}
   else{doc.setLineDashPattern([1.5,1.5],0);lineC([160,168,180]);doc.setLineWidth(.3);doc.rect(p[0],p[1],88,fh);doc.setFont('helvetica','normal');doc.setFontSize(8);col([160,168,180]);doc.text('Foto '+(i+1),p[0]+44,p[1]+fh/2+1,{align:'center'});doc.setLineDashPattern([],0);}
  });
- // ---------- numeración
+ 
+                            // ---------- numeración
  const N=doc.getNumberOfPages()-P0+1;
  for(let k=0;k<N;k++){doc.setPage(P0+k);doc.setFont('helvetica','normal');doc.setFontSize(6);col(GRAY_);doc.text('Página '+(k+1)+' de '+N,Rr,267,{align:'right'});}
 }
